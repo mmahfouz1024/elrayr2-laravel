@@ -15,9 +15,12 @@ class CompanyDebt extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'debt_type',
+        'creditor_name',
         'party_name',
+        'debt_type',
+        'subcontractor_id',
         'project_id',
+        'amount',
         'total_amount',
         'paid_amount',
         'remaining_amount',
@@ -25,15 +28,49 @@ class CompanyDebt extends Model
         'status',
         'notes',
         'created_at',
+        'updated_at',
+    ];
+
+    protected $appends = [
+        'party_name',
+        'total_amount',
+        'remaining_amount',
     ];
 
     protected $casts = [
-        'total_amount' => 'decimal:2',
+        'amount' => 'decimal:2',
         'paid_amount' => 'decimal:2',
-        'remaining_amount' => 'decimal:2',
         'due_date' => 'date',
         'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
+
+    public function getPartyNameAttribute()
+    {
+        return $this->attributes['creditor_name'] ?? '';
+    }
+
+    public function setPartyNameAttribute($v)
+    {
+        $this->attributes['creditor_name'] = $v;
+    }
+
+    public function getTotalAmountAttribute()
+    {
+        return $this->attributes['amount'] ?? 0;
+    }
+
+    public function setTotalAmountAttribute($v)
+    {
+        $this->attributes['amount'] = $v;
+    }
+
+    public function getRemainingAmountAttribute()
+    {
+        $total = (float) ($this->attributes['amount'] ?? 0);
+        $paid = (float) ($this->attributes['paid_amount'] ?? 0);
+        return max(0, $total - $paid);
+    }
 
     public function project()
     {

@@ -22,7 +22,18 @@ class DashboardController extends Controller
         $activeProjectsCount = Project::where('status', 'active')->count();
         $totalPortfolioValue = Project::sum('contract_value');
         $activeLaborsCount = DailyLabor::where('is_active', true)->count();
-        $emergencyTicketsCount = FaultTicket::where('status', 'open')->where('priority', 'emergency')->count();
+        
+        $emergencyTicketsCount = 0;
+        try {
+            $emergencyTicketsCount = FaultTicket::where('status', 'open')
+                ->where(function($q) {
+                    $q->where('urgency', 'emergency')
+                      ->orWhere('urgency', 'high')
+                      ->orWhere('urgency', 'urgent');
+                })->count();
+        } catch (\Throwable $e) {
+            $emergencyTicketsCount = FaultTicket::where('status', 'open')->count();
+        }
 
         // 2. Financial Summary
         $totalIncome = ClientIpc::where('status', 'paid')->sum('net_approved_amount');
@@ -31,7 +42,7 @@ class DashboardController extends Controller
 
         // 3. Projects List for quick view
         $recentProjects = Project::with(['manager', 'siteEngineer'])
-            ->latest()
+            ->latest('created_at')
             ->take(5)
             ->get();
 
@@ -65,10 +76,15 @@ class DashboardController extends Controller
         }
 
         // 6. Recent Fault Tickets
-        $recentFaultTickets = FaultTicket::with(['project', 'technician'])
-            ->latest('created_at')
-            ->take(5)
-            ->get();
+        $recentFaultTickets = [];
+        try {
+            $recentFaultTickets = FaultTicket::with(['technician'])
+                ->latest('created_at')
+                ->take(5)
+                ->get();
+        } catch (\Throwable $e) {
+            // fallback
+        }
 
         return Inertia::render('Dashboard/Index', [
             'kpis' => [
@@ -105,7 +121,7 @@ class DashboardController extends Controller
                 break;
             case 'tickets':
                 $title = 'بلاغات الطوارئ والأعطال';
-                $data = FaultTicket::with(['project', 'technician'])->latest('created_at')->get();
+                $data = FaultTicket::with(['technician'])->latest('created_at')->get();
                 break;
             case 'labors':
                 $title = 'العمالة الحالية في المواقع';

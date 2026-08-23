@@ -17,17 +17,26 @@ class FinanceController extends Controller
 {
     public function index()
     {
-        $clientIpcs = ClientIpc::with('project')->latest()->get();
-        $expenses = Expense::with(['project', 'recorder', 'approver'])->latest()->get();
+        $clientIpcs = ClientIpc::with('project')->latest('created_at')->get();
+        $expenses = Expense::with(['project', 'recorder', 'approver'])->latest('created_at')->get();
         $pettyCashFunds = PettyCashFund::with(['custodian', 'project', 'transactions'])->get();
-        $debts = CompanyDebt::with('project')->latest()->get();
+        $debts = CompanyDebt::with('project')->latest('created_at')->get();
         $projects = Project::where('status', 'active')->orderBy('name')->get(['id', 'name', 'code']);
 
         // Summary
         $totalIncome = ClientIpc::where('status', 'paid')->sum('net_approved_amount');
         $totalExpenses = Expense::where('status', 'approved')->sum('amount');
-        $totalDebtsReceivable = CompanyDebt::where('debt_type', 'receivable')->sum('remaining_amount');
-        $totalDebtsPayable = CompanyDebt::where('debt_type', 'payable')->sum('remaining_amount');
+        
+        $totalDebtsReceivable = 0;
+        $totalDebtsPayable = 0;
+        try {
+            $totalDebtsReceivable = CompanyDebt::where('debt_type', 'receivable')
+                ->sum(DB::raw('COALESCE(amount, 0) - COALESCE(paid_amount, 0)'));
+            $totalDebtsPayable = CompanyDebt::where('debt_type', 'payable')
+                ->sum(DB::raw('COALESCE(amount, 0) - COALESCE(paid_amount, 0)'));
+        } catch (\Throwable $e) {
+            // fallback
+        }
 
         return Inertia::render('Finance/Index', [
             'client_ipcs' => $clientIpcs,

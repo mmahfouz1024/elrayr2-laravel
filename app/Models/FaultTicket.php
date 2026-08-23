@@ -15,32 +15,100 @@ class FaultTicket extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'project_id',
-        'reported_by_client',
-        'client_phone',
-        'system_type',
-        'location',
+        'ticket_number',
+        'contract_id',
+        'client_name',
+        'site_address',
+        'reported_by',
+        'phone',
+        'report_date',
         'fault_description',
+        'urgency',
         'priority',
-        'status',
+        'assigned_technician_id',
         'assigned_to',
-        'resolved_at',
+        'status',
         'resolution_notes',
+        'resolved_date',
         'created_at',
     ];
 
+    protected $appends = [
+        'priority',
+        'assigned_to',
+        'reported_by_client',
+        'client_phone',
+        'location',
+    ];
+
     protected $casts = [
-        'resolved_at' => 'datetime',
+        'report_date' => 'datetime',
+        'resolved_date' => 'datetime',
         'created_at' => 'datetime',
     ];
 
-    public function project()
+    // Priority <-> Urgency Accessors
+    public function getPriorityAttribute()
     {
-        return $this->belongsTo(Project::class, 'project_id');
+        return $this->attributes['urgency'] ?? 'normal';
+    }
+
+    public function setPriorityAttribute($value)
+    {
+        $this->attributes['urgency'] = $value;
+    }
+
+    // Assigned Technician Accessor
+    public function getAssignedToAttribute()
+    {
+        return $this->attributes['assigned_technician_id'] ?? null;
+    }
+
+    public function setAssignedToAttribute($value)
+    {
+        $this->attributes['assigned_technician_id'] = $value;
+    }
+
+    // Reported By Accessor
+    public function getReportedByClientAttribute()
+    {
+        return $this->attributes['reported_by'] ?? ($this->attributes['client_name'] ?? '');
+    }
+
+    public function setReportedByClientAttribute($value)
+    {
+        $this->attributes['reported_by'] = $value;
+    }
+
+    // Phone Accessor
+    public function getClientPhoneAttribute()
+    {
+        return $this->attributes['phone'] ?? '';
+    }
+
+    public function setClientPhoneAttribute($value)
+    {
+        $this->attributes['phone'] = $value;
+    }
+
+    // Location Accessor
+    public function getLocationAttribute()
+    {
+        return $this->attributes['site_address'] ?? '';
+    }
+
+    public function setLocationAttribute($value)
+    {
+        $this->attributes['site_address'] = $value;
+    }
+
+    public function contract()
+    {
+        return $this->belongsTo(MaintenanceContract::class, 'contract_id');
     }
 
     public function technician()
     {
-        return $this->belongsTo(User::class, 'assigned_to');
+        return $this->belongsTo(User::class, 'assigned_technician_id');
     }
 }

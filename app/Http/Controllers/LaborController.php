@@ -24,7 +24,7 @@ class LaborController extends Controller
         }
 
         $attendanceLogs = $query->get();
-        $labors = DailyLabor::where('is_active', true)->orderBy('worker_name')->get();
+        $labors = DailyLabor::where('is_active', true)->orderBy('name')->get();
         $projects = Project::where('status', 'active')->orderBy('name')->get(['id', 'name', 'code']);
 
         // Summary calculations
@@ -56,7 +56,14 @@ class LaborController extends Controller
             'phone' => ['nullable', 'string'],
         ]);
 
-        DailyLabor::create($validated);
+        DailyLabor::create([
+            'name' => $validated['worker_name'],
+            'skill' => $validated['craft'],
+            'daily_rate' => $validated['daily_wage'],
+            'id_number' => $validated['national_id'] ?? null,
+            'phone' => $validated['phone'] ?? null,
+            'is_active' => true,
+        ]);
 
         return back()->with('success', 'تم إضافة العامل بنجاح');
     }
@@ -87,16 +94,16 @@ class LaborController extends Controller
 
         LaborAttendance::updateOrCreate(
             [
-                'labor_id' => $validated['labor_id'],
+                'worker_id' => $validated['labor_id'],
                 'attendance_date' => $validated['attendance_date'],
             ],
             [
                 'project_id' => $validated['project_id'],
-                'status' => $validated['status'],
+                'is_present' => ($validated['status'] === 'present'),
                 'hours_worked' => $hours,
                 'overtime_hours' => $overtime,
                 'daily_rate' => $dailyWage,
-                'calculated_wage' => $calculatedWage,
+                'total_pay' => $calculatedWage,
                 'notes' => $validated['notes'] ?? null,
                 'recorded_by' => $request->user()?->id,
             ]

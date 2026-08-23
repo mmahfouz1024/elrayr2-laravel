@@ -50,7 +50,12 @@ class HandleInertiaRequests extends Middleware
         try {
             if ($request->user()) {
                 $pendingApprovalsCount = Approval::where('status', 'pending')->count();
-                $emergencyTicketsCount = FaultTicket::where('status', 'open')->where('priority', 'emergency')->count();
+                $emergencyTicketsCount = FaultTicket::where('status', 'open')
+                    ->where(function($q) {
+                        $q->where('urgency', 'emergency')
+                          ->orWhere('urgency', 'high')
+                          ->orWhere('urgency', 'urgent');
+                    })->count();
             }
         } catch (\Throwable $e) {
             // ignore
