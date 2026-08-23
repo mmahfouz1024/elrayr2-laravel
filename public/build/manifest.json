@@ -1,0 +1,178 @@
+{
+  "_AppLayout-MePVnEaQ.js": {
+    "file": "assets/AppLayout-MePVnEaQ.js",
+    "name": "AppLayout",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-t35I8jGf.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/Pages/Auth/Login.tsx": {
+    "file": "assets/Login-5-luMY8-.js",
+    "name": "Login",
+    "src": "resources/js/Pages/Auth/Login.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/Pages/Dashboard/Details.tsx": {
+    "file": "assets/Details-zk4CK9Q2.js",
+    "name": "Details",
+    "src": "resources/js/Pages/Dashboard/Details.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AppLayout-MePVnEaQ.js"
+    ]
+  },
+  "resources/js/Pages/Dashboard/Index.tsx": {
+    "file": "assets/Index-4-NznRBU.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Dashboard/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AppLayout-MePVnEaQ.js"
+    ]
+  },
+  "resources/js/Pages/Estimation/Index.tsx": {
+    "file": "assets/Index-DMCbk-YF.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Estimation/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AppLayout-MePVnEaQ.js"
+    ]
+  },
+  "resources/js/Pages/Finance/Index.tsx": {
+    "file": "assets/Index-BRnZ-ggM.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Finance/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AppLayout-MePVnEaQ.js"
+    ]
+  },
+  "resources/js/Pages/HR/Index.tsx": {
+    "file": "assets/Index-wNKRbog_.js",
+    "name": "Index",
+    "src": "resources/js/Pages/HR/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AppLayout-MePVnEaQ.js"
+    ]
+  },
+  "resources/js/Pages/HR/Show.tsx": {
+    "file": "assets/Show-BjGm4Ffm.js",
+    "name": "Show",
+    "src": "resources/js/Pages/HR/Show.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AppLayout-MePVnEaQ.js"
+    ]
+  },
+  "resources/js/Pages/Labor/Index.tsx": {
+    "file": "assets/Index-Cx0O7JOG.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Labor/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AppLayout-MePVnEaQ.js"
+    ]
+  },
+  "resources/js/Pages/Maintenance/Index.tsx": {
+    "file": "assets/Index-DzknV62n.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Maintenance/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AppLayout-MePVnEaQ.js"
+    ]
+  },
+  "resources/js/Pages/Procurement/Index.tsx": {
+    "file": "assets/Index-DKoArvno.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Procurement/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AppLayout-MePVnEaQ.js"
+    ]
+  },
+  "resources/js/Pages/Projects/Index.tsx": {
+    "file": "assets/Index-Dmgccw7Y.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Projects/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AppLayout-MePVnEaQ.js"
+    ]
+  },
+  "resources/js/Pages/Projects/Show.tsx": {
+    "file": "assets/Show-OcnZre5z.js",
+    "name": "Show",
+    "src": "resources/js/Pages/Projects/Show.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AppLayout-MePVnEaQ.js"
+    ]
+  },
+  "resources/js/Pages/Settings/Index.tsx": {
+    "file": "assets/Index-DaoanU99.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Settings/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AppLayout-MePVnEaQ.js"
+    ]
+  },
+  "resources/js/Pages/Subcontractors/Index.tsx": {
+    "file": "assets/Index-DlSAxX8z.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Subcontractors/Index.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AppLayout-MePVnEaQ.js"
+    ]
+  },
+  "resources/js/app.tsx": {
+    "file": "assets/app-_S4ZUjNj.js",
+    "name": "app",
+    "src": "resources/js/app.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/Pages/Auth/Login.tsx",
+      "resources/js/Pages/Dashboard/Details.tsx",
+      "resources/js/Pages/Dashboard/Index.tsx",
+      "resources/js/Pages/Estimation/Index.tsx",
+      "resources/js/Pages/Finance/Index.tsx",
+      "resources/js/Pages/HR/Index.tsx",
+      "resources/js/Pages/HR/Show.tsx",
+      "resources/js/Pages/Labor/Index.tsx",
+      "resources/js/Pages/Maintenance/Index.tsx",
+      "resources/js/Pages/Procurement/Index.tsx",
+      "resources/js/Pages/Projects/Index.tsx",
+      "resources/js/Pages/Projects/Show.tsx",
+      "resources/js/Pages/Settings/Index.tsx",
+      "resources/js/Pages/Subcontractors/Index.tsx"
+    ],
+    "css": [
+      "assets/app-t35I8jGf.css"
+    ]
+  }
+}
